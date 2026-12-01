@@ -46,7 +46,10 @@
                 "name": "fas fa-quote-right",
                 "backgroundColor": "#0f766e",
                 "color": "#fff"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/mentions"
+            ]
         }
     },
     "scripts": {
