@@ -66,6 +66,7 @@ class ForumAssetsTest extends TestCase
     {
         $js = $this->page('/admin', ['authenticatedAs' => 1], 'admin.js')['admin.js'];
 
-        $this->assertStringContainsString('initializers.add("ernestdefoe-sheaf"', $js);
+        // Registered by the Admin extender, not an initializer.
+        $this->assertStringContainsString('ernestdefoe-sheaf.max_quotes', $js);
     }
 }
