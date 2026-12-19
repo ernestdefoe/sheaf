@@ -14,7 +14,7 @@
 .SheafToggle-count {
   display: inline-block;
   min-width: 1.5em;
-  margin-left: 5px;
+  margin-inline-start: 5px;
   padding: 0 5px;
   border-radius: 999px;
   background: var(--primary-color);
@@ -49,7 +49,7 @@
     }
   }
   > .Button + .Button {
-    border-left: 1px solid ~"color-mix(in srgb, currentColor 22%, transparent)";
+    border-inline-start: 1px solid ~"color-mix(in srgb, currentColor 22%, transparent)";
   }
 }
 
@@ -103,8 +103,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px 10px 18px;
-  border-radius: 999px 0 0 999px;
+  padding-block: 10px;
+  padding-inline: 18px 14px;
+  border-start-start-radius: 999px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-end-start-radius: 999px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -128,12 +132,15 @@
   }
 }
 .Sheaf-pill .Sheaf-iconButton {
-  border-left: 1px solid ~"color-mix(in srgb, currentColor 18%, transparent)";
+  border-inline-start: 1px solid ~"color-mix(in srgb, currentColor 18%, transparent)";
 }
 .Sheaf-pill .Sheaf-clear {
-  border-radius: 0 999px 999px 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+  border-end-start-radius: 0;
   width: 44px;
-  padding-right: 4px;
+  padding-inline-end: 4px;
 }
 
 // What's collected.
@@ -169,7 +176,8 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 8px 6px 8px 14px;
+  padding-block: 8px;
+  padding-inline: 14px 6px;
   border-top: 1px solid var(--control-bg);
   &:first-child {
     border-top: 0;
@@ -224,6 +232,7 @@
   // Left-aligned on a phone: the bottom-right corner is where themes and
   // extensions park their round floating buttons (back to top, who's online).
   .Sheaf-pill {
+    // Physical on purpose: it replaces the centring `left: 50%` above, which a logical offset would not.
     left: ~"calc(16px + env(safe-area-inset-left, 0px))";
     transform: none;
     max-width: ~"calc(100vw - 96px)";
@@ -231,7 +240,7 @@
     animation-name: Sheaf-in-phone;
   }
   .Sheaf-popover {
-    left: 0;
+    left: 0; // physical: replaces the centring left: 50%
     transform: none;
     width: ~"calc(100vw - 32px)";
   }
@@ -240,7 +249,8 @@
     text-overflow: ellipsis;
   }
   .Sheaf-reply {
-    padding: 12px 12px 12px 16px;
+    padding-block: 12px;
+    padding-inline: 16px 12px;
   }
   .Sheaf-iconButton {
     width: 44px;
